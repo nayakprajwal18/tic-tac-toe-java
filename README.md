@@ -13,8 +13,11 @@ mvn compile
 # Run unit tests
 mvn test
 
-# Run the game
+# Run the console game
 mvn exec:java
+
+# Run the browser version (opens http://localhost:8080)
+mvn exec:java -Dexec.args="--web"
 ```
 
 ## Sample Gameplay Output

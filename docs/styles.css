@@ -86,9 +86,71 @@ body {
 }
 
 .subtitle {
-  margin: 0.25rem 0 1.25rem;
+  margin: 0.25rem 0 1rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.mode-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.mode-btn {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background-color: var(--x-color);
+  color: #ffffff;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.score-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.score-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.score-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.x-text {
+  color: var(--x-color);
+}
+
+.o-text {
+  color: var(--o-color);
 }
 
 .status-bar {
@@ -145,21 +207,39 @@ body {
 .controls {
   display: flex;
   justify-content: center;
+  gap: 0.65rem;
 }
 
-.btn-primary {
-  padding: 0.65rem 1.4rem;
-  font-size: 1rem;
+.btn-primary,
+.btn-secondary {
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  border: none;
   border-radius: 0.6rem;
-  background-color: var(--x-color);
-  color: #ffffff;
   cursor: pointer;
 }
 
-.btn-primary:hover {
-  opacity: 0.92;
+.btn-primary {
+  border: none;
+  background-color: var(--x-color);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  opacity: 0.9;
+}
+
+.mode-btn:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--x-color);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
