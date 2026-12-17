@@ -1,0 +1,172 @@
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #f5f7fb;
+  --bg-dark: #0f172a;
+  --surface-light: #ffffff;
+  --surface-dark: #1e293b;
+  --border-light: #cbd5e1;
+  --border-dark: #334155;
+  --text-light: #0f172a;
+  --text-dark: #f8fafc;
+  --muted-light: #475569;
+  --muted-dark: #94a3b8;
+  --x-light: #2563eb;
+  --x-dark: #60a5fa;
+  --o-light: #dc2626;
+  --o-dark: #f87171;
+  --win-light: #dcfce7;
+  --win-dark: #14532d;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --border: var(--border-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --x-color: var(--x-light);
+  --o-color: var(--o-light);
+  --win-bg: var(--win-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --border: var(--border-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --x-color: var(--x-dark);
+    --o-color: var(--o-dark);
+    --win-bg: var(--win-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --x-color: light-dark(var(--x-light), var(--x-dark));
+    --o-color: light-dark(var(--o-light), var(--o-dark));
+    --win-bg: light-dark(var(--win-light), var(--win-dark));
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 1.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.1);
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.subtitle {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.status-bar {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  min-height: 1.5em;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cell:hover:not(:disabled) {
+  border-color: var(--x-color);
+  transform: translateY(-2px);
+}
+
+.cell:focus-visible,
+.btn-primary:focus-visible {
+  outline: 3px solid var(--x-color);
+  outline-offset: 2px;
+}
+
+.cell[data-mark="X"] {
+  color: var(--x-color);
+}
+
+.cell[data-mark="O"] {
+  color: var(--o-color);
+}
+
+.cell.win {
+  background-color: var(--win-bg);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-primary {
+  padding: 0.65rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.6rem;
+  background-color: var(--x-color);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+  .cell:hover:not(:disabled) {
+    transform: none;
+  }
+}

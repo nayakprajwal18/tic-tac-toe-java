@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Tic-Tac-Toe</h1>
+      <p class="subtitle">Classic 3&times;3 strategy game</p>
+    </header>
+
+    <section class="status-bar" aria-live="polite" id="status">
+      Player X's turn
+    </section>
+
+    <section class="board" role="group" aria-label="Tic-Tac-Toe board" id="board">
+      <button type="button" class="cell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+      <button type="button" class="cell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+      <button type="button" class="cell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+      <button type="button" class="cell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+      <button type="button" class="cell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+      <button type="button" class="cell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+      <button type="button" class="cell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+      <button type="button" class="cell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+      <button type="button" class="cell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+    </section>
+
+    <div class="controls">
+      <button type="button" class="btn-primary" id="reset-btn">New Round</button>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
