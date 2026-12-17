@@ -4,7 +4,12 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        if (args.length > 0 && args[0].equals("--web")) {
+            new WebServer().start();
+            return;
+        }
+
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.print("Enter Player 1 name (X) [Player 1]: ");
             String nameOne = scanner.nextLine().trim();
