@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <title>Tic-Tac-Toe</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="ambient-glow ambient-glow--cyan" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--rose" aria-hidden="true"></div>
+
   <main class="container">
     <header class="header">
+      <span class="eyebrow">3&times;3 Arena</span>
       <h1>Tic-Tac-Toe</h1>
-      <p class="subtitle">Classic 3&times;3 strategy game</p>
     </header>
 
     <div class="mode-switch" role="group" aria-label="Game mode">
@@ -20,15 +23,15 @@
     </div>
 
     <section class="scoreboard" aria-label="Scoreboard">
-      <div class="score-card">
+      <div class="score-card score-card--x">
         <span class="score-label" id="label-x">Player X</span>
         <span class="score-value x-text" id="score-x">0</span>
       </div>
-      <div class="score-card">
+      <div class="score-card score-card--draw">
         <span class="score-label">Draws</span>
         <span class="score-value" id="score-draw">0</span>
       </div>
-      <div class="score-card">
+      <div class="score-card score-card--o">
         <span class="score-label" id="label-o">Player O</span>
         <span class="score-value o-text" id="score-o">0</span>
       </div>
