@@ -1,6 +1,14 @@
 # Tic-Tac-Toe (Java 17 + Maven)
 
-A beginner-friendly, two-player console Tic-Tac-Toe game written in Java 17 and built with Maven and JUnit 5.
+A beginner-friendly Tic-Tac-Toe game written in Java 17 (console + built-in `--web` server) and built with Maven and JUnit 5.
+
+**Play online:** https://nayakprajwal18.github.io/tic-tac-toe-java/
+
+## Browser Features
+
+- **2 Players** & **vs AI (Minimax)** modes with live scoreboard
+- **Keyboard support**: Arrow keys to move across the 3×3 grid, `Enter`/`Space` to place a mark, and `R` to start a new round
+- **Deep-black UI** with cyan/rose accents and winning-line highlights
 
 ## How to Build and Run
 
