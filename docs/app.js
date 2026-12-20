@@ -184,7 +184,33 @@
     });
   });
 
-  cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
+  function handleGridKeydown(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    const offsets = {
+      ArrowRight: 1,
+      ArrowLeft: -1,
+      ArrowDown: 3,
+      ArrowUp: -3,
+    };
+    const delta = offsets[event.key];
+    if (delta === undefined) {
+      return;
+    }
+
+    event.preventDefault();
+    const nextIndex = (index + delta + 9) % 9;
+    cells[nextIndex].focus();
+  }
+
+  cells.forEach((cell) => {
+    cell.addEventListener("click", handleCellClick);
+    cell.addEventListener("keydown", handleGridKeydown);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey) {
+      resetRound();
+    }
+  });
   resetBtn.addEventListener("click", resetRound);
   resetScoresBtn.addEventListener("click", resetScores);
 })();
