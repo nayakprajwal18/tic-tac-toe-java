@@ -86,4 +86,18 @@ class BoardTest {
         assertFalse(board.hasWinner('X'));
         assertFalse(board.hasWinner('O'));
     }
+
+    @Test
+    void resetClearsBoardAndAllowsNewMoves() {
+        assertTrue(board.placeMark(1, 1, 'X'));
+        assertTrue(board.placeMark(1, 2, 'X'));
+        assertTrue(board.placeMark(1, 3, 'X'));
+        assertTrue(board.hasWinner('X'));
+
+        board.reset();
+
+        assertFalse(board.hasWinner('X'));
+        assertFalse(board.isFull());
+        assertTrue(board.placeMark(1, 1, 'O'));
+    }
 }
