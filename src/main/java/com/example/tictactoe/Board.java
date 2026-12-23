@@ -29,6 +29,13 @@ public class Board {
         return true;
     }
 
+    public char getMark(int row, int col) {
+        if (row < 1 || row > SIZE || col < 1 || col > SIZE) {
+            return EMPTY;
+        }
+        return grid[row - 1][col - 1];
+    }
+
     public boolean isFull() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {

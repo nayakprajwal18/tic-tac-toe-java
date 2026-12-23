@@ -100,4 +100,13 @@ class BoardTest {
         assertFalse(board.isFull());
         assertTrue(board.placeMark(1, 1, 'O'));
     }
+
+    @Test
+    void getMarkReturnsPlacedSymbolOrSpaceOutOfRange() {
+        assertEquals(' ', board.getMark(1, 1));
+        assertTrue(board.placeMark(2, 3, 'X'));
+        assertEquals('X', board.getMark(2, 3));
+        assertEquals(' ', board.getMark(0, 1));
+        assertEquals(' ', board.getMark(4, 4));
+    }
 }
