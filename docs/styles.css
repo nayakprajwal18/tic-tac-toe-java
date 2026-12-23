@@ -290,6 +290,12 @@ body {
   transform: translateY(-1px);
 }
 
+.hint {
+  margin: 0.95rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cell,
   .mode-btn,
