@@ -207,8 +207,18 @@
     cell.addEventListener("keydown", handleGridKeydown);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey) {
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    if (event.key.toLowerCase() === "r") {
       resetRound();
+      return;
+    }
+    if (event.key >= "1" && event.key <= "9") {
+      const idx = Number(event.key) - 1;
+      if (!cells[idx].disabled) {
+        cells[idx].click();
+      }
     }
   });
   resetBtn.addEventListener("click", resetRound);
