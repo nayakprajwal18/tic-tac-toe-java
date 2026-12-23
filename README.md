@@ -7,7 +7,7 @@ A beginner-friendly Tic-Tac-Toe game written in Java 17 (console + built-in `--w
 ## Browser Features
 
 - **2 Players** & **vs AI (Minimax)** modes with live scoreboard
-- **Keyboard support**: Arrow keys to move across the 3×3 grid, `Enter`/`Space` to place a mark, and `R` to start a new round
+- **Keyboard support**: `1`–`9` keys or arrow keys + `Enter`/`Space` to place a mark, and `R` to start a new round
 - **Deep-black UI** with cyan/rose accents and winning-line highlights
 
 ## How to Build and Run
@@ -87,7 +87,7 @@ Thanks for playing!
 
 The project follows single-responsibility object-oriented design in the `com.example.tictactoe` package:
 
-- **`Board`**: Encapsulates the `char[3][3]` grid and game board rules (`placeMark`, `isFull`, `hasWinner`, `reset`, `print`). Validates 1-based coordinates (1–3) and prevents overwriting occupied cells.
+- **`Board`**: Encapsulates the `char[3][3]` grid and game board rules (`placeMark`, `getMark`, `isFull`, `hasWinner`, `reset`, `print`). Validates 1-based coordinates (1–3) and prevents overwriting occupied cells.
 - **`Player`**: Immutable model holding a player's `name` and `symbol` (`X` or `O`).
 - **`Game`**: Manages the turn loop, reads and validates console input via `Scanner`, switches active players, announces wins or draws, and prompts to play again.
 - **`Main`**: Application entry point that collects player names, wires up `Player` and `Game`, and starts the game.
