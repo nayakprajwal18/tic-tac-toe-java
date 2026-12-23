@@ -109,4 +109,15 @@ class BoardTest {
         assertEquals(' ', board.getMark(0, 1));
         assertEquals(' ', board.getMark(4, 4));
     }
+
+    @Test
+    void emptyAndPartialBoardAreNotFullOrWon() {
+        assertFalse(board.isFull());
+        assertFalse(board.hasWinner('X'));
+        assertFalse(board.hasWinner('O'));
+
+        assertTrue(board.placeMark(1, 1, 'X'));
+        assertFalse(board.isFull());
+        assertFalse(board.hasWinner('X'));
+    }
 }
